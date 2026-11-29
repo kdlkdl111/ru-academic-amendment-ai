@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ru-academic-amendment-ai"
+version = "0.1.0"
+description = "Diagnose and rewrite predictable phrasing in Russian academic prose without inventing facts"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Contributors" }]
+keywords = ["russian", "academic-writing", "editing", "ant plagiarism", "de-ai", "docx"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Text Processing :: Linguistic",
+  "Natural Language :: Russian",
+]
+dependencies = []
+
+[project.optional-dependencies]
+docx = ["python-docx>=1.1"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+ru-amend = "ru_amendment.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/OWNER/ru-academic-amendment-ai"
+Issues = "https://github.com/OWNER/ru-academic-amendment-ai/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
