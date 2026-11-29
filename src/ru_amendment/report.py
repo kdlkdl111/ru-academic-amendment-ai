@@ -221,19 +221,19 @@ def _md_to_html(md: str) -> str:
         elif line.startswith("> "):
             out.append(f"<blockquote>{_inline(line[2:])}</blockquote>")
         elif line.startswith("- "):
-            if not out or not out[-1].startswith("<ul>"):
-                out.append("<ul>")
-            out.append(f"<li>{_inline(line[2:])}</li>")
+            items = []
+            while i < len(lines) and lines[i].startswith("- "):
+                items.append(lines[i][2:])
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{_inline(x)}</li>" for x in items) + "</ul>")
+            continue
         elif line.startswith("---"):
             out.append("<hr>")
         elif line.strip() == "":
-            if out and out[-1] == "<ul>":
-                out.append("</ul>")
+            pass
         else:
             out.append(f"<p>{_inline(line)}</p>")
         i += 1
-    if out and out[-1] == "<ul>":
-        out.append("</ul>")
     return "\n".join(out)
 
 

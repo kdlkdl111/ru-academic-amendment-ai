@@ -122,3 +122,14 @@ def test_rewrite_dry_run_needs_no_key(tmp_path, capsys):
     assert not out.exists()
     payload = json.loads(capsys.readouterr().out)
     assert payload and payload[0]["code"]
+
+
+def test_html_lists_and_tables_are_balanced():
+    from ru_amendment import report as report_mod
+
+    md = "## Заголовок\n\n- один\n- два\n\n| a | b |\n|---|---|\n| 1 | 2 |\n"
+    page = report_mod.html_page(md, "t")
+    assert page.count("<ul>") == page.count("</ul>") == 1
+    assert page.count("<li>") == page.count("</li>") == 2
+    assert page.count("<table>") == page.count("</table>") == 1
+    assert page.count("<tr>") == page.count("</tr>") == 2
