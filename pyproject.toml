@@ -28,8 +28,8 @@ dev = ["pytest>=7"]
 ru-amend = "ru_amendment.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/OWNER/ru-academic-amendment-ai"
-Issues = "https://github.com/OWNER/ru-academic-amendment-ai/issues"
+Homepage = "https://github.com/kdlkdl111/ru-academic-amendment-ai"
+Issues = "https://github.com/kdlkdl111/ru-academic-amendment-ai/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

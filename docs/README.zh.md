@@ -11,7 +11,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/OWNER/ru-academic-amendment-ai.git
+git clone https://github.com/kdlkdl111/ru-academic-amendment-ai.git
 cd ru-academic-amendment-ai
 python3 -m pip install -e .
 ```
